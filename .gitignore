@@ -1,0 +1,16 @@
+# Environment
+.env
+.env.*
+
+# Allow example environment
+!.env.example
+
+# Dependencies
+/vendor/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
