@@ -58,5 +58,33 @@ class AuthController{
 
     }
 
+    // fungsi untuk logout
+    public function logout(): void{
+        // Mengosongkan seluruh data session
+        $_SESSION = [];
+
+        // Menghapus cookie session
+        if(ini_get('session.use_cookies')){
+            $param = session_get_cookie_params();
+
+            setcookie(
+                session_name(),
+                '',
+                time() - 42002,
+                $param['path'],
+                $param['domain'],
+                $param['secure'],
+                $param['httponly']
+            );
+        }
+
+        // Menggancurkan session
+        session_destroy();
+
+        // Kembali ke halaman login
+        header('Location: index.php');
+        exit;
+    }
+
    
 }

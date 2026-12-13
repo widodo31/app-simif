@@ -46,6 +46,12 @@ $username = htmlspecialchars(
                             <?= $namaLengkap ?>
                         </span>
                     </li>
+                    <li class="nav-item">
+                        <a href="logout.php" class="nav-link">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Logout
+                        </a>
+                    </li>
                 </ul>
             </div>
         </nav>
