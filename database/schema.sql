@@ -32,7 +32,8 @@ CREATE TABLE agenda_daily_sequences(
     agenda_date DATE NOT NULL,
     start_number INT NOT NULL,
     used_count INT NOT NULL DEFAULT 0,
-    end_number INT NOT NULL,
+    reserved_count INT NOT NULL DEFAULT 0,
+    end_number INT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'active',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -41,11 +42,6 @@ CREATE TABLE agenda_daily_sequences(
 )ENGINE=INNODB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_unicode_ci;
-
-ALTER TABLE agenda_daily_sequences
-ADD COLUMN reserved_count INT NOT NULL DEFAULT 0
-AFTER used_count;
-
 
 CREATE TABLE agenda_letters (
     id INT AUTO_INCREMENT PRIMARY KEY,

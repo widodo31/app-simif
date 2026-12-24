@@ -10,7 +10,9 @@ if(!isset($_SESSION['user'])){
 
 // Panggil Controller
 require_once __DIR__ . '/controllers/agendaClassification-c.php';
+require_once __DIR__ . '/controllers/agenda-c.php';
 $controller = new AgendaClassificationC();
+$agendaController = new AgendaC();
 
 
 // Tentukan halaman yang diminta
@@ -31,7 +33,18 @@ IF($_SERVER['REQUEST_METHOD'] === 'POST'){
         
         case 'update' :
            $controller->update();
-            //echo 'Data masuk di update POST';
+            break;
+
+        case 'agenda-create' :
+            $agendaController->registerAgendaLetter();
+            break;
+
+        case 'agenda-edit' :
+            $agendaController->updateAgendaLetter();
+            break;
+
+        case 'close-date' :
+            $agendaController->closeDate();
             break;
         
         default :
@@ -43,6 +56,22 @@ IF($_SERVER['REQUEST_METHOD'] === 'POST'){
 
 // Tentukan view berdasarkan halaman
 switch($page){
+    case 'index' :
+        $agendaController->index();
+        break;
+
+    case 'agenda-create' :
+        $agendaController->createForm();
+        break;
+
+    case 'agenda-edit' :
+        $agendaController->editForm();
+        break;
+
+    case 'close-date' :
+        $agendaController->closeDateForm();
+        break;
+
     case 'classifications' :
         $controller->index();
         break;

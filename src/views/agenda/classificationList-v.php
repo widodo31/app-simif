@@ -26,7 +26,7 @@ declare(strict_types=1);
                 <form action="agenda.php" method="get">
 
                     <input type="hidden" name="page" value="classifications">
-                    <input type="search" name="keyword" id="" class="form-control" placeholder="Cari Klasifikasi..." vlaue="<?= htmlspecialchars($_GET['keyword'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="search" name="keyword" id="" class="form-control" placeholder="Cari Klasifikasi..." value="<?= htmlspecialchars($_GET['keyword'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 </form>
                 
             </div>

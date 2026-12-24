@@ -28,29 +28,29 @@ $currentPage = $currentPage ?? '';
 
                <!-- Administrasi -->
                 <li class="nav-header">
-                  Agenda
+                  Administrasi
                 </li>
                 <li class="nav-item <?= str_starts_with($currentPage, 'agenda-') ? 'menu-open' : '' ?>">
                   <a href="#" class="nav-link <?= str_starts_with($currentPage, 'agenda-') ? 'active' : '' ?>">
                      <i class="bi bi-journal-text nav-icon"></i>
                      <p>
-                        Nomor Agenda
+                        Agenda
                         <i class="nav-arrow bi bi-chevron-right"></i>
                      </p>
                   </a>
 
                   <ul class="nav nav-treeview">
                      <li class="nav-item">
-                        <a href="#" class="nav-link <?= $currentPage === 'agenda-input' ? 'active' : '' ?>">
+                        <a href="agenda.php?page=index" class="nav-link <?= $currentPage === 'agenda-input' ? 'active' : '' ?>">
                            <i class="bi bi-circle nav-icon"></i>
-                           <p>Input Nomor Agenda</p>
+                           <p>Daftar No Agenda</p>
                         </a>
                      </li>
 
                      <li class="nav-item">
-                        <a href="#" class="nav-link <?= $currentPage === 'agenda-list' ? 'active' : '' ?>">
+                        <a href="agenda.php?page=sequences" class="nav-link <?= $currentPage === 'agenda-list' ? 'active' : '' ?>">
                            <i class="bi bi-circle nav-icon"></i>
-                           <p>Daftar Nomor Agenda</p>
+                           <p>Informasi Agenda</p>
                         </a>
                      </li>
 
@@ -60,19 +60,14 @@ $currentPage = $currentPage ?? '';
                            <p>Master Kode Surat</p>
                         </a>
                      </li>
-
-                     <li class="nav-item">
-                        <a href="#" class="nav-link <?= $currentPage === 'agenda-reports' ? 'active' : '' ?>">
-                           <i class="bi bi-circle nav-icon"></i>
-                           <p>Laporan Agenda</p>
-                        </a>
-                     </li>
+                     
                   </ul>
+
                 </li>
 
                 <!-- manajemen farmasi -->
                  <li class="nav-header">
-                     Manajemen Farmasi
+                     Pelayanan
                  </li>
 
                  <li class="nav-item">
