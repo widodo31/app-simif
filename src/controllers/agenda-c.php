@@ -303,4 +303,22 @@ class AgendaC{
         header('location: agenda.php?page=index');
         exit;
     }
+
+    public function dailySequence(): void
+    {
+        // Mengambil data agenda daily sequence
+        $dailySequences = $this->model->getDailySequences();
+
+        // Konfigurasi halaman
+        $pageTitle = 'Monitoring Agenda Daily';
+        $pageHeading = $pageTitle;
+        $pageDescription = 'Monitoring alokasi dan ketersediaan nomor agenda harian';
+        $currentPage = 'agenda';
+
+        // Menentukan View
+        $contentView = __DIR__ . '/../views/agenda/agendaDailySequence-v.php';
+
+        // Menampilkan halaman
+        require __DIR__ . '/../views/layouts/main.php';
+    }
 }

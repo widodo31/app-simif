@@ -199,7 +199,7 @@ class AgendaM{
             //2. Periksa sequence
             if($sequence === null){
                 throw new RuntimeException(
-                    'Sequence untuk tanggal agenda tidak ditemukan.'
+                    'Tanggal tersebut tidak terdaftar atau hari libur.'
                 );
             }
 
@@ -258,9 +258,9 @@ class AgendaM{
                 );
             }
 
-            throw new RuntimeException(
-                'Simulasi kegagalan transaksi'
-            );
+            // throw new RuntimeException(
+            //     'Simulasi kegagalan transaksi'
+            // );
 
             //Insert ke agenda letetrs
             $agendaYear = (int) substr($agendaDate,0,4);
@@ -446,5 +446,24 @@ class AgendaM{
             }
             throw $e;
         }
+    }
+
+    public function getDailySequences(): array
+    {
+        $sql = "SELECT
+                    id,
+                    agenda_date,
+                    start_number,
+                    used_count,
+                    reserved_count,
+                    end_number,
+                    status,
+                    (used_count + reserved_count) AS total_allocation
+                FROM agenda_daily_sequences
+                ORDER BY agenda_date DESC, id DESC";
+
+        $result = $this->connection->query($sql);
+
+        return $result->fetch_all(MYSQLI_ASSOC);
     }
 }

@@ -56,7 +56,7 @@ class AgendaClassificationM{
     }
 
     public function getPagination(int $limit, int $offset, string $keyword = ''): array{
-        $sql = "SELECT id, classification_name, kode, is_active FROM agenda_classifications WHERE classification_name LIKE ? OR kode LIKE ? ORDER BY id ASC LIMIT ? OFFSET ?";
+        $sql = "SELECT id, classification_name, kode, is_active FROM agenda_classifications WHERE classification_name LIKE ? OR kode LIKE ? ORDER BY id DESC LIMIT ? OFFSET ?";
 
         $stmt = $this->connection->prepare($sql);
         $search = "%{$keyword}%";

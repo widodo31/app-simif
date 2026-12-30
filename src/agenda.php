@@ -87,6 +87,9 @@ switch($page){
         $pageHeading = 'Tambah Klasifikasi';
         $pageDescription = 'Formulir penambahan klasifikasi surat';
         break;
+    case 'daily-sequence':
+        $agendaController->dailySequence();
+        break;
 
     default :
         http_response_code(404);

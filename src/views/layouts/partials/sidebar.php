@@ -48,7 +48,7 @@ $currentPage = $currentPage ?? '';
                      </li>
 
                      <li class="nav-item">
-                        <a href="agenda.php?page=sequences" class="nav-link <?= $currentPage === 'agenda-list' ? 'active' : '' ?>">
+                        <a href="agenda.php?page=daily-sequence" class="nav-link <?= $currentPage === 'agenda-list' ? 'active' : '' ?>">
                            <i class="bi bi-circle nav-icon"></i>
                            <p>Informasi Agenda</p>
                         </a>
