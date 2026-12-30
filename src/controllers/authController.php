@@ -53,7 +53,7 @@ class AuthController{
             'nama_lengkap' => $user['nama_lengkap'],
             'role' => $user['role']
         ];
-        header("Location: dashboard.php");
+        header("Location: agenda.php");
         exit;
 
     }
