@@ -102,6 +102,6 @@ declare(strict_types=1);
       </div>
       
       <div class="card-footer clearfix">
-        <?php require __DIR__ . '/../layouts/partials/pagination.php' ?>
+        <?php require __DIR__ . '/../layouts/partials/pagination.php'; ?>
        </div>
 </div>

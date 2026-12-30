@@ -78,3 +78,69 @@ CREATE TABLE agenda_letters (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_unicode_ci;
+
+
+
+CREATE TABLE faskes (
+	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nama_faskes VARCHAR(150) NOT NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    	ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=INNODB;
+
+
+CREATE TABLE permintaan_obat(
+	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    faskes_id INT UNSIGNED NOT NULL,
+    keterangan_permintaan TEXT NOT NULL,
+    jenis_permintaan VARCHAR(20) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    petugas_permintaan_id INT UNSIGNED NOT NULL,
+    waktu_permintaan DATETIME NOT NULL,
+    
+    INDEX idx_faskes_id(faskes_id),
+    INDEX idx_petugas_status_permintaan_id (petugas_permintaan_id),
+    INDEX idx_status_waktu (status, waktu_permintaan),
+    
+    CONSTRAINT fk_permintaan_faskes
+    	FOREIGN KEY (faskes_id)
+    	REFERENCES faskes(id)
+    	ON DELETE RESTRICT
+    	ON UPDATE RESTRICT,
+    
+    CONSTRAINT fk_permintaa_petugas
+    	FOREIGN KEY (petugas_permintaan_id)
+    	REFERENCES users(id)
+    	ON DELETE RESTRICT
+    	ON UPDATE RESTRICT
+)ENGINE INNODB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE permintaan_obat_riwayat(
+	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    permintaan_id INT UNSIGNED NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    petugas_id INT UNSIGNED NOT NULL,
+    waktu DATETIME NOT NULL,
+    alasan_pembatalan TEXT NULL,
+    
+    INDEX idx_permintaan_id(permintaan_id),
+    
+    CONSTRAINT fk_riwayat_permintaan
+    	FOREIGN KEY (permintaan_id)
+    	REFERENCES permintaan_obat(id)
+    	ON DELETE RESTRICT
+    	on UPDATE RESTRICT,
+    
+    CONSTRAINT fk_riwayat_petugas
+    	FOREIGN KEY (petugas_id)
+    	REFERENCES users(id)
+    	ON DELETE RESTRICT
+    	ON UPDATE RESTRICT
+)ENGINE=INNODB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;

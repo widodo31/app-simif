@@ -5,7 +5,8 @@ require_once __DIR__ . '/../config/database.php';
 class User{
     private mysqli $connection;
 
-    public function __construct(database $database){
+    public function __construct(){
+        $database = new Database();
         $this->connection = $database->connect();
     }
 
@@ -20,5 +21,22 @@ class User{
 
         $stmt->close();
         return $user ?: null;
+    }
+
+    public function getAllActive(): array{
+        $sql = "SELECT id, nama_lengkap
+                FROM users
+                WHERE is_active = 1
+                ORDER BY nama_lengkap ASC";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $users = $result->fetch_all(MYSQLI_ASSOC);
+
+        $stmt->close();
+
+        return $users;
     }
 }

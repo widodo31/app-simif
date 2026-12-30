@@ -26,7 +26,7 @@ $currentPage = $currentPage ?? '';
                   </a>
                 </li>
 
-               <!-- Administrasi -->
+               <!-- Start Menu Administrasi -->
                 <li class="nav-header">
                   Administrasi
                 </li>
@@ -64,18 +64,54 @@ $currentPage = $currentPage ?? '';
                   </ul>
 
                 </li>
+                <!-- End Menu Administrasi -->
 
-                <!-- manajemen farmasi -->
+                <!-- Start Manajemen farmasi -->
                  <li class="nav-header">
                      Pelayanan
                  </li>
 
                  <li class="nav-item">
-                     <a href="#" class="nav-link">
+                     <a href="permintaan.php?page=permintaan" class="nav-link">
                         <i class="bi bi-capsule nav-icon"></i>
                         <p>Pemantauan Permintaan Obat</p>
                      </a>
                  </li>
+               <!-- End Manajemen farmasi -->
+
+               <!-- Start Master Data -->
+               <li class="nav-header">
+                  Master Data
+               </li>
+               <li class="nav-item <?= str_starts_with($currentPage, 'master-')? 'menu-open' : '' ?>">
+                  <a href="#" class="nav-link <?= str_starts_with($currentPage, 'master-') ? 'active' : '' ?>">
+                     <i class="bi bi-database nav-icon"></i>
+                     <p>
+                        Master Data 
+                        <i class="nav-arrow bi bi-chevron-right"></i>
+                     </p>
+                  </a>
+
+                  <ul class="nav nav-treeview">
+                     <li class="nav-item">
+                        <a href="faskes.php?page=faskes" class="nav-link" >
+                           <i class="bi bi_circle nav-icon"></i>
+                           <p>Faskes</p>
+
+                        </a>
+                     </li>
+                     <li class="nav-item">
+                        <a href="#" class="nav-link <?= $currentPage === 'master-faskes' ? 'active' : '' ?>" >
+                           <i class="bi bi_circle nav-icon"></i>
+                           <p>User</p>
+
+                        </a>
+                     </li>
+                  </ul>
+
+
+               </li>
+               <!-- End Master Data -->
             </ul>
         </nav>
      </div>

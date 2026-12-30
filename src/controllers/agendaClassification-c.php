@@ -41,7 +41,7 @@ class AgendaClassificationC{
 
         // ambil data sesuai halaman aktif
         $classifications = $this->model->getPagination(
-            $pagination->getlimit(),
+            $pagination->getLimit(),
             $pagination->getOffset(),
             $keyword
         );
@@ -96,7 +96,7 @@ class AgendaClassificationC{
         }
 
         try{
-            // SImpan data melalui model
+            // Simpan data melalui model
             $this->model->create($nama, $kode);
             $_SESSION['success'] = 'Klasifikasi surat berhasil ditambahkan';
             header('Location: agenda.php?page=classifications');

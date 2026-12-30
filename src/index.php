@@ -4,7 +4,7 @@ declare(strict_types=1);
 //memulai session
 session_start();
 if(isset($_SESSION['user'])){
-    header("Location: dashboard.php");
+    header("Location: agenda.php");
     exit;
 }
 
@@ -16,7 +16,7 @@ require_once __DIR__ . '/controllers/authController.php';
 // Membuat objek aplikasi
 $database = new Database();
 $userModel = new User($database);
-$authController = new AuthCOntroller($userModel);
+$authController = new AuthController($userModel);
 
 // menangani proses login jika ada request post
 $authController->handleLogin();
